@@ -1,0 +1,47 @@
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { ProtectedRoute } from './components/auth/ProtectedRoute';
+import { AppLayout } from './components/layout/AppLayout';
+import { AuthProvider } from './context/AuthContext';
+import { CustomerAcUnitsPage } from './pages/CustomerAcUnitsPage';
+import { CustomersPage } from './pages/CustomersPage';
+import { DashboardPage } from './pages/DashboardPage';
+import { InvoicesPage } from './pages/InvoicesPage';
+import { LoginPage } from './pages/LoginPage';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { QuotationsPage } from './pages/QuotationsPage';
+import { RemindersPage } from './pages/RemindersPage';
+import { ReportsPage } from './pages/ReportsPage';
+import { ServicesPage } from './pages/ServicesPage';
+import { SettingsPage } from './pages/SettingsPage';
+import { SetupOwnerPage } from './pages/SetupOwnerPage';
+
+export function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<SetupOwnerPage />} />
+          <Route path="/setup" element={<SetupOwnerPage />} />
+
+          <Route element={<ProtectedRoute />}>
+            <Route element={<AppLayout />}>
+              <Route path="/" element={<DashboardPage />} />
+              <Route path="/customers" element={<CustomersPage />} />
+              <Route path="/ac-units" element={<CustomerAcUnitsPage />} />
+              <Route path="/services" element={<ServicesPage />} />
+              <Route path="/reminders" element={<RemindersPage />} />
+              <Route path="/invoices" element={<InvoicesPage />} />
+              <Route path="/quotations" element={<QuotationsPage />} />
+              <Route path="/reports" element={<ReportsPage />} />
+              <Route path="/settings" element={<SettingsPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Route>
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
+  );
+}
+
+export default App;
