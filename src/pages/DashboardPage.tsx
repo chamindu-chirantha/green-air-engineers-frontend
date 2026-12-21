@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AirVent,
@@ -7,10 +8,17 @@ import {
   Users,
   Wrench,
 } from 'lucide-react';
+import { CustomerFormModal } from '../components/customers/CustomerFormModal';
 import { Button } from '../components/ui/Button';
 import { DataTable, type TableColumn } from '../components/ui/DataTable';
 import { PageHeader } from '../components/ui/PageHeader';
 import { StatCard } from '../components/ui/StatCard';
+import {
+  createCustomer,
+  listCustomers,
+  type CustomerPayload,
+  type CustomerRecord,
+} from '../lib/customersApi';
 
 interface PlaceholderServiceRow {
   id: string;
@@ -62,11 +70,47 @@ const columns: TableColumn<PlaceholderServiceRow>[] = [
 ];
 
 export function DashboardPage() {
+  const [totalCustomers, setTotalCustomers] = useState<number | null>(null);
+  const [loadingCustomers, setLoadingCustomers] = useState(true);
+  const [customerCountError, setCustomerCountError] = useState<string | null>(
+    null,
+  );
+  const [addCustomerOpen, setAddCustomerOpen] = useState(false);
+  const [feedback, setFeedback] = useState<string | null>(null);
+
+  const loadCustomerSummary = useCallback(async () => {
+    setLoadingCustomers(true);
+    setCustomerCountError(null);
+    try {
+      const res = await listCustomers({ page: 1, limit: 1 });
+      setTotalCustomers(res.pagination.totalItems);
+    } catch {
+      setCustomerCountError('Unable to load customer count');
+    } finally {
+      setLoadingCustomers(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadCustomerSummary();
+  }, [loadCustomerSummary]);
+
+  async function handleAddCustomer(
+    payload: CustomerPayload,
+  ): Promise<CustomerRecord> {
+    const res = await createCustomer(payload);
+    return res.customer;
+  }
+
+  function handleCustomerSaved(customer: CustomerRecord) {
+    setFeedback(`Customer "${customer.fullName}" added successfully.`);
+    void loadCustomerSummary();
+  }
+
   return (
     <div className="space-y-6">
       <PageHeader
         title="Dashboard"
-        // badge="Phase 2 UI"
         description="Overview of GREEN AIR ENGINEERS customers, AC units, services, and upcoming 3-day reminders."
         actions={
           <>
@@ -75,16 +119,28 @@ export function DashboardPage() {
                 New Service
               </Button>
             </Link>
-            <Link to="/customers">
-              <Button variant="secondary" icon={<Users className="h-4 w-4" />}>
-                Add Customer
-              </Button>
-            </Link>
+            <Button
+              variant="secondary"
+              icon={<Users className="h-4 w-4" />}
+              onClick={() => setAddCustomerOpen(true)}
+            >
+              Add Customer
+            </Button>
           </>
         }
       />
 
-      {/* <PlaceholderBanner /> */}
+      {feedback && (
+        <div
+          role="status"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#39A935]/40 bg-[#39A935]/10 px-4 py-3 text-sm font-medium text-[#087A3D]"
+        >
+          <span>{feedback}</span>
+          <Link to="/customers" className="text-[#087DB5] hover:underline">
+            View Customers
+          </Link>
+        </div>
+      )}
 
       {/* 3-day reminder in-app alert preview */}
       <div className="flex flex-col justify-between gap-3 rounded-xl border border-brand-green-bright/40 bg-white p-4 shadow-xs sm:flex-row sm:items-center">
@@ -112,10 +168,15 @@ export function DashboardPage() {
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label="Total Customers"
-          value="—"
-          helperText="Placeholder (DB not connected)"
+          value={customerCountError ? '—' : (totalCustomers ?? 0)}
+          helperText={
+            customerCountError
+              ? customerCountError
+              : 'Active registered customers'
+          }
           icon={<Users className="h-5 w-5" />}
           tone="blue"
+          loading={loadingCustomers}
         />
         <StatCard
           label="Customer AC Units"
@@ -160,6 +221,14 @@ export function DashboardPage() {
           caption="Temporary placeholder recent services"
         />
       </section>
+
+      <CustomerFormModal
+        open={addCustomerOpen}
+        editingCustomer={null}
+        onClose={() => setAddCustomerOpen(false)}
+        onSaved={(saved) => handleCustomerSaved(saved)}
+        onSaveRequest={(payload) => handleAddCustomer(payload)}
+      />
     </div>
   );
 }
