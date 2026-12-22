@@ -196,7 +196,7 @@ export function QuotationsPage() {
             to={`/quotations/${row._id}`}
             aria-label={`View ${row.quotationNumber}`}
             title="View & Print Quotation"
-            className="rounded-lg p-1.5 text-[#123F70] transition-colors hover:bg-slate-100"
+            className="rounded-lg p-1.5 text-brand-navy transition-colors hover:bg-slate-100"
           >
             <Eye className="h-4 w-4" />
           </Link>
@@ -204,7 +204,7 @@ export function QuotationsPage() {
             href={getQuotationPdfUrl(row._id)}
             aria-label={`Download PDF for ${row.quotationNumber}`}
             title="Download PDF"
-            className="rounded-lg p-1.5 text-[#087A3D] transition-colors hover:bg-[#087A3D]/10"
+            className="rounded-lg p-1.5 text-brand-green transition-colors hover:bg-brand-green/10"
           >
             <Download className="h-4 w-4" />
           </a>
@@ -216,7 +216,7 @@ export function QuotationsPage() {
             }}
             aria-label={`Edit ${row.quotationNumber}`}
             title="Edit quotation"
-            className="rounded-lg p-1.5 text-[#087DB5] transition-colors hover:bg-[#087DB5]/10 cursor-pointer"
+            className="rounded-lg p-1.5 text-brand-blue transition-colors hover:bg-brand-blue/10 cursor-pointer"
           >
             <Pencil className="h-4 w-4" />
           </button>
@@ -256,7 +256,7 @@ export function QuotationsPage() {
       {feedback && (
         <div
           role="status"
-          className="rounded-xl border border-[#39A935]/40 bg-[#39A935]/10 px-4 py-3 text-sm font-medium text-[#087A3D]"
+          className="rounded-xl border border-brand-green-bright/40 bg-brand-green-bright/10 px-4 py-3 text-sm font-medium text-brand-green"
         >
           {feedback}
         </div>
@@ -284,7 +284,7 @@ export function QuotationsPage() {
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="Search by quotation #, customer, or subject..."
             aria-label="Search quotations"
-            className="w-full rounded-lg border border-slate-300 bg-white py-2 pr-3 pl-9 text-sm text-[#123F70] placeholder:text-slate-400 focus:border-[#087DB5] focus:outline-none"
+            className="w-full rounded-lg border border-slate-300 bg-white py-2 pr-3 pl-9 text-sm text-brand-navy placeholder:text-slate-400 focus:border-brand-blue focus:outline-none"
           />
         </div>
 
@@ -296,7 +296,7 @@ export function QuotationsPage() {
             setPage(1);
           }}
           aria-label="Filter from date"
-          className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-[#123F70] focus:border-[#087DB5] focus:outline-none"
+          className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-brand-navy focus:border-brand-blue focus:outline-none"
         />
 
         <input
@@ -307,7 +307,7 @@ export function QuotationsPage() {
             setPage(1);
           }}
           aria-label="Filter to date"
-          className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-[#123F70] focus:border-[#087DB5] focus:outline-none"
+          className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-brand-navy focus:border-brand-blue focus:outline-none"
         />
       </div>
 
@@ -347,8 +347,8 @@ export function QuotationsPage() {
         <div className="flex flex-col items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600 sm:flex-row">
           <p>
             Showing page{' '}
-            <span className="font-semibold text-[#123F70]">{page}</span> of{' '}
-            <span className="font-semibold text-[#123F70]">{totalPages}</span> (
+            <span className="font-semibold text-brand-navy">{page}</span> of{' '}
+            <span className="font-semibold text-brand-navy">{totalPages}</span> (
             {totalItems} total)
           </p>
           <div className="flex items-center gap-2">

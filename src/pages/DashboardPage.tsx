@@ -13,6 +13,7 @@ import { Button } from '../components/ui/Button';
 import { DataTable, type TableColumn } from '../components/ui/DataTable';
 import { PageHeader } from '../components/ui/PageHeader';
 import { StatCard } from '../components/ui/StatCard';
+import { listAcUnits } from '../lib/acUnitsApi';
 import {
   createCustomer,
   listCustomers,
@@ -75,20 +76,37 @@ export function DashboardPage() {
   const [customerCountError, setCustomerCountError] = useState<string | null>(
     null,
   );
+  const [totalAcUnits, setTotalAcUnits] = useState<number | null>(null);
+  const [loadingAcUnits, setLoadingAcUnits] = useState(true);
+  const [acUnitCountError, setAcUnitCountError] = useState<string | null>(null);
   const [addCustomerOpen, setAddCustomerOpen] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
 
   const loadCustomerSummary = useCallback(async () => {
     setLoadingCustomers(true);
+    setLoadingAcUnits(true);
     setCustomerCountError(null);
-    try {
-      const res = await listCustomers({ page: 1, limit: 1 });
-      setTotalCustomers(res.pagination.totalItems);
-    } catch {
+    setAcUnitCountError(null);
+
+    const [customersResult, acUnitsResult] = await Promise.allSettled([
+      listCustomers({ page: 1, limit: 1 }),
+      listAcUnits({ page: 1, limit: 1 }),
+    ]);
+
+    if (customersResult.status === 'fulfilled') {
+      setTotalCustomers(customersResult.value.pagination.totalItems);
+    } else {
       setCustomerCountError('Unable to load customer count');
-    } finally {
-      setLoadingCustomers(false);
     }
+
+    if (acUnitsResult.status === 'fulfilled') {
+      setTotalAcUnits(acUnitsResult.value.pagination.totalItems);
+    } else {
+      setAcUnitCountError('Unable to load AC unit count');
+    }
+
+    setLoadingCustomers(false);
+    setLoadingAcUnits(false);
   }, []);
 
   useEffect(() => {
@@ -180,10 +198,15 @@ export function DashboardPage() {
         />
         <StatCard
           label="Customer AC Units"
-          value="—"
-          helperText="Separate from shop-owned units"
+          value={acUnitCountError ? '—' : (totalAcUnits ?? 0)}
+          helperText={
+            acUnitCountError
+              ? acUnitCountError
+              : 'Active customer-owned AC units'
+          }
           icon={<AirVent className="h-5 w-5" />}
           tone="navy"
+          loading={loadingAcUnits}
         />
         <StatCard
           label="Services This Month"
