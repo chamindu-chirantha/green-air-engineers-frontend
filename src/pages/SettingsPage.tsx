@@ -2,6 +2,7 @@ import { Button } from '../components/ui/Button';
 import { InputField } from '../components/ui/FormField';
 import { PageHeader } from '../components/ui/PageHeader';
 import { PlaceholderBanner } from '../components/ui/PlaceholderBanner';
+import { ThemeToggle } from '../components/ui/ThemeToggle';
 
 export function SettingsPage() {
   return (
@@ -9,6 +10,7 @@ export function SettingsPage() {
       <PageHeader
         title="Settings"
         description="Single-shop owner configuration, branding reference, and default service reminder intervals."
+        actions={<ThemeToggle showLabel />}
       />
 
       <PlaceholderBanner />

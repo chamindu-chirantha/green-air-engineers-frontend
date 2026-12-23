@@ -4,9 +4,23 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/jpeg" href="/green-air-logo.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AC Care — GREEN AIR ENGINEERS</title>
+    <title>GREEN AIR ENGINEERS</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('ac-care-theme');
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+            document.documentElement.style.colorScheme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-[#F5F9F7] text-[#123F70] antialiased">
+  <body class="bg-brand-bg text-brand-navy antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -20,6 +20,7 @@ import {
   type CustomerPayload,
   type CustomerRecord,
 } from '../lib/customersApi';
+import { listServices } from '../lib/servicesApi';
 
 interface PlaceholderServiceRow {
   id: string;
@@ -79,19 +80,38 @@ export function DashboardPage() {
   const [totalAcUnits, setTotalAcUnits] = useState<number | null>(null);
   const [loadingAcUnits, setLoadingAcUnits] = useState(true);
   const [acUnitCountError, setAcUnitCountError] = useState<string | null>(null);
+  const [servicesThisMonth, setServicesThisMonth] = useState<number | null>(
+    null,
+  );
+  const [loadingServices, setLoadingServices] = useState(true);
+  const [servicesCountError, setServicesCountError] = useState<string | null>(
+    null,
+  );
   const [addCustomerOpen, setAddCustomerOpen] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
 
   const loadCustomerSummary = useCallback(async () => {
     setLoadingCustomers(true);
     setLoadingAcUnits(true);
+    setLoadingServices(true);
     setCustomerCountError(null);
     setAcUnitCountError(null);
+    setServicesCountError(null);
 
-    const [customersResult, acUnitsResult] = await Promise.allSettled([
-      listCustomers({ page: 1, limit: 1 }),
-      listAcUnits({ page: 1, limit: 1 }),
-    ]);
+    const now = new Date();
+    const year = now.getFullYear();
+    const monthIndex = now.getMonth();
+    const mm = String(monthIndex + 1).padStart(2, '0');
+    const lastDay = new Date(year, monthIndex + 1, 0).getDate();
+    const fromDate = `${year}-${mm}-01`;
+    const toDate = `${year}-${mm}-${String(lastDay).padStart(2, '0')}`;
+
+    const [customersResult, acUnitsResult, servicesResult] =
+      await Promise.allSettled([
+        listCustomers({ page: 1, limit: 1 }),
+        listAcUnits({ page: 1, limit: 1 }),
+        listServices({ fromDate, toDate, page: 1, limit: 1 }),
+      ]);
 
     if (customersResult.status === 'fulfilled') {
       setTotalCustomers(customersResult.value.pagination.totalItems);
@@ -105,8 +125,15 @@ export function DashboardPage() {
       setAcUnitCountError('Unable to load AC unit count');
     }
 
+    if (servicesResult.status === 'fulfilled') {
+      setServicesThisMonth(servicesResult.value.pagination.totalItems);
+    } else {
+      setServicesCountError('Unable to load service count');
+    }
+
     setLoadingCustomers(false);
     setLoadingAcUnits(false);
+    setLoadingServices(false);
   }, []);
 
   useEffect(() => {
@@ -210,10 +237,15 @@ export function DashboardPage() {
         />
         <StatCard
           label="Services This Month"
-          value="—"
-          helperText="Auto-suggests +4 months next date"
+          value={servicesCountError ? '—' : (servicesThisMonth ?? 0)}
+          helperText={
+            servicesCountError
+              ? servicesCountError
+              : 'Logged in the current month'
+          }
           icon={<Wrench className="h-5 w-5" />}
           tone="green"
+          loading={loadingServices}
         />
         <StatCard
           label="Pending Invoices"

@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { Bell, Menu, UserCircle2 } from 'lucide-react';
 import { useAuth } from '../../context/authContextValue';
+import { ThemeToggle } from '../ui/ThemeToggle';
 import { NAV_ITEMS } from './navItems';
 
 interface TopBarProps {
@@ -39,6 +40,8 @@ export function TopBar({ onOpenMobileMenu }: TopBarProps) {
       </div>
 
       <div className="flex items-center gap-3">
+        <ThemeToggle />
+
         <Link
           to="/reminders"
           className="relative rounded-lg p-2 text-brand-navy transition-colors hover:bg-brand-bg"

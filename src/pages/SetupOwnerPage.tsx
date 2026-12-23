@@ -4,6 +4,7 @@ import { ShieldCheck } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { InputField } from '../components/ui/FormField';
 import { LoadingState } from '../components/ui/LoadingState';
+import { ThemeToggle } from '../components/ui/ThemeToggle';
 import { useAuth } from '../context/authContextValue';
 import { ApiError } from '../lib/api';
 
@@ -76,7 +77,10 @@ export function SetupOwnerPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-brand-bg px-4 py-10">
+    <div className="relative flex min-h-screen items-center justify-center bg-brand-bg px-4 py-10">
+      <div className="absolute top-4 right-4">
+        <ThemeToggle showLabel />
+      </div>
       <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <div className="flex flex-col items-center text-center">
           <img
