@@ -8,6 +8,7 @@ import { CustomerAcUnitsPage } from './pages/CustomerAcUnitsPage';
 import { CustomerDetailsPage } from './pages/CustomerDetailsPage';
 import { CustomersPage } from './pages/CustomersPage';
 import { DashboardPage } from './pages/DashboardPage';
+import { InvoiceDetailsPage } from './pages/InvoiceDetailsPage';
 import { InvoicesPage } from './pages/InvoicesPage';
 import { LoginPage } from './pages/LoginPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -39,6 +40,7 @@ export function App() {
                 <Route path="/services" element={<ServicesPage />} />
                 <Route path="/reminders" element={<RemindersPage />} />
                 <Route path="/invoices" element={<InvoicesPage />} />
+                <Route path="/invoices/:id" element={<InvoiceDetailsPage />} />
                 <Route path="/quotations" element={<QuotationsPage />} />
                 <Route path="/quotations/:id" element={<QuotationDetailsPage />} />
                 <Route path="/reports" element={<ReportsPage />} />

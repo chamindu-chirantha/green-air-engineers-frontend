@@ -102,13 +102,15 @@ html.dark textarea::placeholder {
   color: #64748b !important;
 }
 
-/* Keep the official A4 Quotation preview & print sheet crisp black-on-white */
-html.dark .quotation-print-sheet {
+/* Keep the official A4 Quotation & Invoice preview/print sheets crisp black-on-white */
+html.dark .quotation-print-sheet,
+html.dark .invoice-print-sheet {
   background-color: #ffffff !important;
   color: #000000 !important;
 }
 
-html.dark .quotation-print-sheet * {
+html.dark .quotation-print-sheet *,
+html.dark .invoice-print-sheet * {
   color: inherit;
 }
 
