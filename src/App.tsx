@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { ProtectedRoute } from './components/auth/ProtectedRoute';
 import { AppLayout } from './components/layout/AppLayout';
 import { AuthProvider } from './context/AuthContext';
+import { AcUnitDetailsPage } from './pages/AcUnitDetailsPage';
 import { CustomerAcUnitsPage } from './pages/CustomerAcUnitsPage';
 import { CustomerDetailsPage } from './pages/CustomerDetailsPage';
 import { CustomersPage } from './pages/CustomersPage';
@@ -32,6 +33,7 @@ export function App() {
               <Route path="/customers" element={<CustomersPage />} />
               <Route path="/customers/:id" element={<CustomerDetailsPage />} />
               <Route path="/ac-units" element={<CustomerAcUnitsPage />} />
+              <Route path="/ac-units/:id" element={<AcUnitDetailsPage />} />
               <Route path="/services" element={<ServicesPage />} />
               <Route path="/reminders" element={<RemindersPage />} />
               <Route path="/invoices" element={<InvoicesPage />} />

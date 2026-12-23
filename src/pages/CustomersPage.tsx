@@ -150,7 +150,7 @@ export function CustomersPage() {
         <div className="flex items-center gap-2">
           <Link
             to={`/customers/${row._id}`}
-            className="font-semibold text-[#123F70] hover:text-[#087DB5] hover:underline"
+            className="font-semibold text-brand-navy hover:text-brand-blue hover:underline"
           >
             {row.fullName}
           </Link>
@@ -217,7 +217,7 @@ export function CustomersPage() {
             to={`/customers/${row._id}`}
             aria-label={`View ${row.fullName}`}
             title="View customer details"
-            className="rounded-lg p-1.5 text-[#123F70] transition-colors hover:bg-slate-100"
+            className="rounded-lg p-1.5 text-brand-navy transition-colors hover:bg-slate-100"
           >
             <Eye className="h-4 w-4" aria-hidden="true" />
           </Link>
@@ -229,7 +229,7 @@ export function CustomersPage() {
             }}
             aria-label={`Edit ${row.fullName}`}
             title="Edit customer"
-            className="rounded-lg p-1.5 text-[#087DB5] transition-colors hover:bg-[#087DB5]/10 cursor-pointer"
+            className="rounded-lg p-1.5 text-brand-blue transition-colors hover:bg-brand-blue/10 cursor-pointer"
           >
             <Pencil className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -239,7 +239,7 @@ export function CustomersPage() {
               onClick={() => void handleRestore(row)}
               aria-label={`Restore ${row.fullName}`}
               title="Restore customer"
-              className="rounded-lg p-1.5 text-[#087A3D] transition-colors hover:bg-[#087A3D]/10 cursor-pointer"
+              className="rounded-lg p-1.5 text-brand-green transition-colors hover:bg-brand-green/10 cursor-pointer"
             >
               <ArchiveRestore className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -283,7 +283,7 @@ export function CustomersPage() {
       {feedback && (
         <div
           role="status"
-          className="rounded-xl border border-[#39A935]/40 bg-[#39A935]/10 px-4 py-3 text-sm font-medium text-[#087A3D]"
+          className="rounded-xl border border-brand-green-bright/40 bg-brand-green-bright/10 px-4 py-3 text-sm font-medium text-brand-green"
         >
           {feedback}
         </div>
@@ -311,11 +311,11 @@ export function CustomersPage() {
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="Search by customer name or phone..."
             aria-label="Search customers by name or phone"
-            className="w-full rounded-lg border border-slate-300 bg-white py-2 pr-3 pl-9 text-sm text-[#123F70] placeholder:text-slate-400 focus:border-[#087DB5] focus:outline-none"
+            className="w-full rounded-lg border border-slate-300 bg-white py-2 pr-3 pl-9 text-sm text-brand-navy placeholder:text-slate-400 focus:border-brand-blue focus:outline-none"
           />
         </div>
 
-        <label className="inline-flex items-center gap-2 text-sm text-[#123F70] cursor-pointer">
+        <label className="inline-flex items-center gap-2 text-sm text-brand-navy cursor-pointer">
           <input
             // type="checkbox"
             checked={includeArchived}
@@ -323,7 +323,7 @@ export function CustomersPage() {
               setIncludeArchived(e.target.checked);
               setPage(1);
             }}
-            className="h-4 w-4 rounded border-slate-300 text-[#087DB5]"
+            className="h-4 w-4 rounded border-slate-300 text-brand-blue"
           />
           {/* <span>Show archived customers</span> */}
         </label>
@@ -362,8 +362,8 @@ export function CustomersPage() {
       {!loading && totalItems > 0 && (
         <div className="flex flex-col items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-600 sm:flex-row">
           <p>
-            Showing page <span className="font-semibold text-[#123F70]">{page}</span> of{' '}
-            <span className="font-semibold text-[#123F70]">{totalPages}</span> ({totalItems}{' '}
+            Showing page <span className="font-semibold text-brand-navy">{page}</span> of{' '}
+            <span className="font-semibold text-brand-navy">{totalPages}</span> ({totalItems}{' '}
             total)
           </p>
           <div className="flex items-center gap-2">

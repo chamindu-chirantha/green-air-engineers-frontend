@@ -158,7 +158,7 @@ export function AcUnitFormModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#123F70]/45 p-4 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-brand-navy/45 p-4 backdrop-blur-[1px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="ac-unit-modal-title"
@@ -172,7 +172,7 @@ export function AcUnitFormModal({
           <div>
             <h2
               id="ac-unit-modal-title"
-              className="text-lg font-bold text-[#123F70]"
+              className="text-lg font-bold text-brand-navy"
             >
               {editingUnit ? 'Edit Customer AC Unit' : 'Add Customer AC Unit'}
             </h2>
@@ -183,7 +183,7 @@ export function AcUnitFormModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-[#123F70] cursor-pointer"
+            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-brand-navy cursor-pointer"
             aria-label="Close AC unit modal"
           >
             <X className="h-4 w-4" />

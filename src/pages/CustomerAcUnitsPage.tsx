@@ -165,11 +165,15 @@ export function CustomerAcUnitsPage() {
       key: 'brandModel',
       header: 'Brand & Model',
       render: (row) => (
-        <div>
-          <span className="font-medium text-[#123F70]">{row.brand}</span>{' '}
-          <span className="text-slate-600">{row.modelName}</span>
+        <div className="flex items-center gap-2">
+          <Link
+            to={`/ac-units/${row._id}`}
+            className="font-medium text-[#123F70] hover:text-[#087DB5] hover:underline"
+          >
+            {row.brand} {row.modelName}
+          </Link>
           {row.isArchived && (
-            <span className="ml-2 rounded-full bg-slate-200 px-2 py-0.5 text-[11px] font-medium text-slate-700">
+            <span className="rounded-full bg-slate-200 px-2 py-0.5 text-[11px] font-medium text-slate-700">
               Archived
             </span>
           )}

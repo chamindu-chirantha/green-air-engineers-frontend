@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { AcUnitFormModal } from '../components/acUnits/AcUnitFormModal';
 import { CustomerFormModal } from '../components/customers/CustomerFormModal';
+import { ServiceFormModal } from '../components/services/ServiceFormModal';
 import { Button } from '../components/ui/Button';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import { DataTable, type TableColumn } from '../components/ui/DataTable';
@@ -26,6 +27,14 @@ import {
 import { ApiError } from '../lib/api';
 import { formatRsFromMinorUnits } from '../lib/quotationsApi';
 import {
+  SERVICE_STATUS_LABELS,
+  SERVICE_TYPE_LABELS,
+  createService,
+  listServices,
+  type ServicePayload,
+  type ServiceRecordItem,
+} from '../lib/servicesApi';
+import {
   deleteOrArchiveCustomer,
   getCustomerDetails,
   restoreCustomer,
@@ -40,6 +49,9 @@ export function CustomerDetailsPage() {
 
   const [customer, setCustomer] = useState<CustomerRecord | null>(null);
   const [customerUnits, setCustomerUnits] = useState<AcUnitRecord[]>([]);
+  const [customerServices, setCustomerServices] = useState<ServiceRecordItem[]>(
+    [],
+  );
   const [linkedUnitsCount, setLinkedUnitsCount] = useState(0);
   const [linkedServicesCount, setLinkedServicesCount] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -48,6 +60,7 @@ export function CustomerDetailsPage() {
 
   const [editOpen, setEditOpen] = useState(false);
   const [unitModalOpen, setUnitModalOpen] = useState(false);
+  const [serviceModalOpen, setServiceModalOpen] = useState(false);
   const [editingUnit, setEditingUnit] = useState<AcUnitRecord | null>(null);
   const [unitDeletePrompt, setUnitDeletePrompt] = useState<{
     unit: AcUnitRecord;
@@ -64,14 +77,16 @@ export function CustomerDetailsPage() {
     setLoading(true);
     setError(null);
     try {
-      const [res, unitsRes] = await Promise.all([
+      const [res, unitsRes, servicesRes] = await Promise.all([
         getCustomerDetails(id),
         listAcUnits({ customerId: id, limit: 50 }),
+        listServices({ customerId: id, limit: 50 }),
       ]);
       setCustomer(res.customer);
       setLinkedUnitsCount(res.linkedUnitsCount);
       setLinkedServicesCount(res.linkedServicesCount);
       setCustomerUnits(unitsRes.items);
+      setCustomerServices(servicesRes.items);
     } catch (err) {
       setError(
         err instanceof ApiError
@@ -201,7 +216,14 @@ export function CustomerDetailsPage() {
     {
       key: 'brandModel',
       header: 'Brand & Model',
-      render: (row) => `${row.brand} ${row.modelName}`,
+      render: (row) => (
+        <Link
+          to={`/ac-units/${row._id}`}
+          className="font-medium text-brand-navy hover:text-brand-blue hover:underline"
+        >
+          {row.brand} {row.modelName}
+        </Link>
+      ),
     },
     {
       key: 'acType',
@@ -476,6 +498,82 @@ export function CustomerDetailsPage() {
         />
       </section>
 
+      {/* Customer Service History Section */}
+      <section className="space-y-3" aria-labelledby="customer-services-heading">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2
+              id="customer-services-heading"
+              className="text-base font-semibold text-brand-navy"
+            >
+              Service History ({customerServices.length})
+            </h2>
+            <p className="text-xs text-slate-500">
+              Completed and scheduled services for {customer.fullName}.
+            </p>
+          </div>
+          <Button
+            variant="secondary"
+            size="sm"
+            icon={<Plus className="h-4 w-4" />}
+            disabled={customerUnits.length === 0}
+            onClick={() => setServiceModalOpen(true)}
+          >
+            Log Service
+          </Button>
+        </div>
+
+        <DataTable
+          columns={[
+            {
+              key: 'serviceDate',
+              header: 'Service Date',
+              render: (row: ServiceRecordItem) => row.serviceDate.slice(0, 10),
+            },
+            {
+              key: 'unit',
+              header: 'AC Unit',
+              render: (row: ServiceRecordItem) =>
+                typeof row.customerACUnit === 'string'
+                  ? row.customerACUnit
+                  : `${row.customerACUnit.brand} ${row.customerACUnit.modelName}`,
+            },
+            {
+              key: 'serviceType',
+              header: 'Type',
+              hideOnMobile: true,
+              render: (row: ServiceRecordItem) =>
+                SERVICE_TYPE_LABELS[row.serviceType] ?? row.serviceType,
+            },
+            {
+              key: 'nextServiceDate',
+              header: 'Next Service',
+              hideOnMobile: true,
+              render: (row: ServiceRecordItem) =>
+                row.nextServiceDate.slice(0, 10),
+            },
+            {
+              key: 'total',
+              header: 'Total (Rs.)',
+              align: 'right',
+              render: (row: ServiceRecordItem) =>
+                `Rs. ${formatRsFromMinorUnits(row.total)}`,
+            },
+            {
+              key: 'status',
+              header: 'Status',
+              hideOnMobile: true,
+              render: (row: ServiceRecordItem) =>
+                SERVICE_STATUS_LABELS[row.status] ?? row.status,
+            },
+          ]}
+          data={customerServices}
+          rowKey={(row) => row._id}
+          emptyTitle="No service history yet"
+          emptyDescription="Log a service record for one of this customer's AC units."
+        />
+      </section>
+
       <CustomerFormModal
         open={editOpen}
         editingCustomer={customer}
@@ -523,6 +621,22 @@ export function CustomerDetailsPage() {
           void loadDetails();
         }}
         onSaveRequest={handleSaveAcUnit}
+      />
+
+      <ServiceFormModal
+        open={serviceModalOpen}
+        editingService={null}
+        fixedCustomerId={customer._id}
+        fixedCustomerLabel={`${customer.fullName} (${customer.phoneDisplay || customer.phone})`}
+        onClose={() => setServiceModalOpen(false)}
+        onSaved={() => {
+          setFeedback('Service record logged.');
+          void loadDetails();
+        }}
+        onSaveRequest={async (payload: ServicePayload) => {
+          const res = await createService(payload);
+          return res.serviceRecord;
+        }}
       />
 
       <ConfirmDialog

@@ -151,10 +151,10 @@ export function DashboardPage() {
       {feedback && (
         <div
           role="status"
-          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#39A935]/40 bg-[#39A935]/10 px-4 py-3 text-sm font-medium text-[#087A3D]"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-brand-green-bright/40 bg-brand-green-bright/10 px-4 py-3 text-sm font-medium text-brand-green"
         >
           <span>{feedback}</span>
-          <Link to="/customers" className="text-[#087DB5] hover:underline">
+          <Link to="/customers" className="text-brand-blue hover:underline">
             View Customers
           </Link>
         </div>
