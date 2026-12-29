@@ -10,6 +10,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { Button } from '../components/ui/Button';
+import { BarChart, DonutChart } from '../components/ui/Charts';
 import { DataTable, type TableColumn } from '../components/ui/DataTable';
 import { PageHeader } from '../components/ui/PageHeader';
 import { StatCard } from '../components/ui/StatCard';
@@ -20,6 +21,7 @@ import {
   getReportsSummary,
   type ReportsSummaryResponse,
 } from '../lib/reportsApi';
+import { SERVICE_TYPE_LABELS } from '../lib/servicesApi';
 
 type InvoiceViewTab = 'all' | 'paid' | 'upcoming';
 
@@ -65,7 +67,7 @@ export function ReportsPage() {
       render: (row) => (
         <Link
           to={`/invoices/${row._id}`}
-          className="font-semibold text-[#123F70] hover:text-[#087DB5] hover:underline"
+          className="font-semibold text-brand-navy hover:text-brand-blue hover:underline"
         >
           {row.invoiceNumber}
         </Link>
@@ -121,7 +123,7 @@ export function ReportsPage() {
             to={`/invoices/${row._id}`}
             aria-label={`View ${row.invoiceNumber}`}
             title="View Invoice Details"
-            className="rounded-lg p-1.5 text-[#123F70] hover:bg-slate-100"
+            className="rounded-lg p-1.5 text-brand-navy hover:bg-slate-100"
           >
             <Eye className="h-4 w-4" />
           </Link>
@@ -129,7 +131,7 @@ export function ReportsPage() {
             href={getInvoicePdfUrl(row._id)}
             aria-label={`Download PDF for ${row.invoiceNumber}`}
             title="Download PDF"
-            className="rounded-lg p-1.5 text-[#087A3D] hover:bg-[#087A3D]/10"
+            className="rounded-lg p-1.5 text-brand-green hover:bg-brand-green/10"
           >
             <Download className="h-4 w-4" />
           </a>
@@ -141,6 +143,18 @@ export function ReportsPage() {
   const summary = data?.summary;
   const paidInvoices = data?.paidInvoices ?? [];
   const upcomingPaymentInvoices = data?.upcomingPaymentInvoices ?? [];
+
+  const monthlyTrend = data?.charts?.monthlyTrend ?? [];
+  const serviceTypes = data?.charts?.serviceTypes ?? [];
+
+  const SERVICE_TYPE_COLORS = [
+    '#087A3D',
+    '#087DB5',
+    '#39A935',
+    '#123F70',
+    '#f59e0b',
+    '#64748b',
+  ];
 
   return (
     <div className="space-y-6">
@@ -164,7 +178,7 @@ export function ReportsPage() {
           <div>
             <label
               htmlFor="report-from-date"
-              className="mb-1 block text-xs font-medium text-[#123F70]"
+              className="mb-1 block text-xs font-medium text-brand-navy"
             >
               From Date
             </label>
@@ -173,13 +187,13 @@ export function ReportsPage() {
               type="date"
               value={fromDate}
               onChange={(e) => setFromDate(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-[#123F70] focus:border-[#087DB5] focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-brand-navy focus:border-brand-blue focus:outline-none"
             />
           </div>
           <div>
             <label
               htmlFor="report-to-date"
-              className="mb-1 block text-xs font-medium text-[#123F70]"
+              className="mb-1 block text-xs font-medium text-brand-navy"
             >
               To Date
             </label>
@@ -188,7 +202,7 @@ export function ReportsPage() {
               type="date"
               value={toDate}
               onChange={(e) => setToDate(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-[#123F70] focus:border-[#087DB5] focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-brand-navy focus:border-brand-blue focus:outline-none"
             />
           </div>
         </div>
@@ -251,6 +265,49 @@ export function ReportsPage() {
         />
       </div>
 
+      {/* Visual Analytics Charts */}
+      <div className="grid gap-6 lg:grid-cols-3">
+        <BarChart
+          title="Monthly Invoiced Revenue"
+          subtitle="Billed amount (Rs.) over recent months"
+          barColor="#087A3D"
+          data={monthlyTrend.map((m) => ({
+            label: `${m.label} (${m.servicesCount} svc)`,
+            value: m.invoicedMinor,
+            displayValue: `Rs. ${formatRsFromMinorUnits(m.invoicedMinor)}`,
+          }))}
+        />
+
+        <DonutChart
+          title="Invoice Payment Status"
+          subtitle="Paid vs Upcoming Payment invoices"
+          centerLabel="Invoices"
+          segments={[
+            {
+              label: 'Paid',
+              value: summary?.paidInvoicesCount ?? 0,
+              color: '#087A3D',
+            },
+            {
+              label: 'Upcoming Payment',
+              value: summary?.upcomingPaymentInvoicesCount ?? 0,
+              color: '#f59e0b',
+            },
+          ]}
+        />
+
+        <DonutChart
+          title="Services by Type"
+          subtitle="Distribution across service categories"
+          centerLabel="Services"
+          segments={serviceTypes.map((st, idx) => ({
+            label: SERVICE_TYPE_LABELS[st.type] ?? st.type,
+            value: st.count,
+            color: SERVICE_TYPE_COLORS[idx % SERVICE_TYPE_COLORS.length],
+          }))}
+        />
+      </div>
+
       {/* View Filter Tabs */}
       <div className="flex flex-wrap gap-2">
         <Button
@@ -283,7 +340,7 @@ export function ReportsPage() {
             <div>
               <h2
                 id="paid-invoices-heading"
-                className="text-base font-semibold text-[#123F70]"
+                className="text-base font-semibold text-brand-navy"
               >
                 Paid Invoices ({paidInvoices.length})
               </h2>
@@ -315,7 +372,7 @@ export function ReportsPage() {
             <div>
               <h2
                 id="upcoming-payment-invoices-heading"
-                className="text-base font-semibold text-[#123F70]"
+                className="text-base font-semibold text-brand-navy"
               >
                 Upcoming Payment Invoices ({upcomingPaymentInvoices.length})
               </h2>

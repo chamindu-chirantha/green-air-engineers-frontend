@@ -15,6 +15,18 @@ export interface ReportsSummaryResponse {
   };
   paidInvoices: InvoiceRecord[];
   upcomingPaymentInvoices: InvoiceRecord[];
+  charts?: {
+    monthlyTrend: Array<{
+      month: string;
+      label: string;
+      invoicedMinor: number;
+      servicesCount: number;
+    }>;
+    serviceTypes: Array<{
+      type: string;
+      count: number;
+    }>;
+  };
 }
 
 export function getReportsSummary(params: {

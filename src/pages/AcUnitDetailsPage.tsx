@@ -70,7 +70,7 @@ export function AcUnitDetailsPage() {
       <div className="space-y-4">
         <Link
           to="/ac-units"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#087DB5] hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-blue hover:underline"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Customer AC Units
@@ -168,7 +168,7 @@ export function AcUnitDetailsPage() {
               setServiceModalOpen(true);
             }}
             aria-label="Edit service record"
-            className="rounded-lg p-1.5 text-[#087DB5] hover:bg-[#087DB5]/10 cursor-pointer"
+            className="rounded-lg p-1.5 text-brand-blue hover:bg-brand-blue/10 cursor-pointer"
           >
             <Pencil className="h-4 w-4" />
           </button>
@@ -189,7 +189,7 @@ export function AcUnitDetailsPage() {
     <div className="space-y-6">
       <Link
         to="/ac-units"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#087DB5] hover:underline"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-blue hover:underline"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to Customer AC Units
@@ -216,23 +216,23 @@ export function AcUnitDetailsPage() {
       {feedback && (
         <div
           role="status"
-          className="rounded-xl border border-[#39A935]/40 bg-[#39A935]/10 px-4 py-3 text-sm font-medium text-[#087A3D]"
+          className="rounded-xl border border-brand-green-bright/40 bg-brand-green-bright/10 px-4 py-3 text-sm font-medium text-brand-green"
         >
           {feedback}
         </div>
       )}
 
       <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
-        <h2 className="text-base font-semibold text-[#123F70]">
+        <h2 className="text-base font-semibold text-brand-navy">
           AC Unit Specifications
         </h2>
         <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-3">
           <div>
             <dt className="text-xs font-medium text-slate-500">Customer</dt>
-            <dd className="mt-0.5 font-semibold text-[#123F70]">
+            <dd className="mt-0.5 font-semibold text-brand-navy">
               <Link
                 to={`/customers/${customerId}`}
-                className="text-[#087DB5] hover:underline"
+                className="text-brand-blue hover:underline"
               >
                 {customerObj?.fullName ?? customerId}
               </Link>
@@ -240,7 +240,7 @@ export function AcUnitDetailsPage() {
           </div>
           <div>
             <dt className="text-xs font-medium text-slate-500">BTU</dt>
-            <dd className="mt-0.5 text-[#123F70]">
+            <dd className="mt-0.5 text-brand-navy">
               {unit.btuCapacity.toLocaleString()}
             </dd>
           </div>
@@ -248,7 +248,7 @@ export function AcUnitDetailsPage() {
             <dt className="text-xs font-medium text-slate-500">
               Price Capacity
             </dt>
-            <dd className="mt-0.5 text-[#123F70]">
+            <dd className="mt-0.5 text-brand-navy">
               {unit.priceCapacity > 0
                 ? `Rs. ${formatRsFromMinorUnits(unit.priceCapacity)}`
                 : '—'}
@@ -258,23 +258,23 @@ export function AcUnitDetailsPage() {
             <dt className="text-xs font-medium text-slate-500">
               Serial Number
             </dt>
-            <dd className="mt-0.5 text-[#123F70]">{unit.serialNumber || '—'}</dd>
+            <dd className="mt-0.5 text-brand-navy">{unit.serialNumber || '—'}</dd>
           </div>
           <div>
             <dt className="text-xs font-medium text-slate-500">Location</dt>
-            <dd className="mt-0.5 text-[#123F70]">
+            <dd className="mt-0.5 text-brand-navy">
               {unit.installationLocation || '—'}
             </dd>
           </div>
           <div>
             <dt className="text-xs font-medium text-slate-500">Notes</dt>
-            <dd className="mt-0.5 text-[#123F70]">{unit.notes || '—'}</dd>
+            <dd className="mt-0.5 text-brand-navy">{unit.notes || '—'}</dd>
           </div>
         </dl>
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-base font-semibold text-[#123F70]">
+        <h2 className="text-base font-semibold text-brand-navy">
           Service History ({services.length})
         </h2>
         <DataTable

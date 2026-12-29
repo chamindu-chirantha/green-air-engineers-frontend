@@ -263,7 +263,7 @@ export function InvoiceFormModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#123F70]/45 p-4 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-brand-navy/45 p-4 backdrop-blur-[1px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="invoice-modal-title"
@@ -277,7 +277,7 @@ export function InvoiceFormModal({
           <div>
             <h2
               id="invoice-modal-title"
-              className="text-lg font-bold text-[#123F70]"
+              className="text-lg font-bold text-brand-navy"
             >
               {editingInvoice
                 ? `Edit Invoice (${editingInvoice.invoiceNumber})`
@@ -290,7 +290,7 @@ export function InvoiceFormModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-[#123F70] cursor-pointer"
+            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-brand-navy cursor-pointer"
             aria-label="Close invoice modal"
           >
             <X className="h-4 w-4" />
@@ -308,8 +308,8 @@ export function InvoiceFormModal({
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-6" noValidate>
           {/* Customer & Invoice Info */}
-          <div className="space-y-3 rounded-xl border border-slate-200 bg-[#F5F9F7] p-4">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#123F70]">
+          <div className="space-y-3 rounded-xl border border-slate-200 bg-brand-bg p-4">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-brand-navy">
               Customer &amp; Invoice Information
             </h3>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -398,7 +398,7 @@ export function InvoiceFormModal({
 
             {selectedCustomer && (
               <div className="rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-xs text-slate-700">
-                <span className="font-semibold text-[#123F70]">
+                <span className="font-semibold text-brand-navy">
                   {selectedCustomer.fullName}
                 </span>
                 {' • '}
@@ -413,7 +413,7 @@ export function InvoiceFormModal({
           {/* Invoice Items */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-[#123F70]">
+              <h3 className="text-sm font-semibold text-brand-navy">
                 Invoice Items
               </h3>
               <Button
@@ -438,10 +438,10 @@ export function InvoiceFormModal({
                     className="grid gap-2.5 rounded-xl border border-slate-200 bg-slate-50/70 p-3 sm:grid-cols-12 sm:items-end"
                   >
                     <div className="sm:col-span-1">
-                      <p className="mb-1.5 text-xs font-medium text-[#123F70]">
+                      <p className="mb-1.5 text-xs font-medium text-brand-navy">
                         No
                       </p>
-                      <div className="rounded-lg border border-slate-200 bg-white px-2 py-2 text-center text-xs font-semibold text-[#123F70]">
+                      <div className="rounded-lg border border-slate-200 bg-white px-2 py-2 text-center text-xs font-semibold text-brand-navy">
                         {String(idx + 1).padStart(2, '0')}
                       </div>
                     </div>
@@ -505,10 +505,10 @@ export function InvoiceFormModal({
                       />
                     </div>
                     <div className="sm:col-span-2">
-                      <p className="mb-1.5 text-xs font-medium text-[#123F70]">
+                      <p className="mb-1.5 text-xs font-medium text-brand-navy">
                         Total (Rs)
                       </p>
-                      <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-right text-sm font-semibold text-[#123F70]">
+                      <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-right text-sm font-semibold text-brand-navy">
                         {lineTotalRs}
                       </div>
                     </div>
@@ -530,10 +530,10 @@ export function InvoiceFormModal({
           </div>
 
           {/* Grand Total */}
-          <div className="rounded-xl border border-[#087A3D]/30 bg-[#A9D08E]/30 p-4">
-            <div className="flex items-center justify-between text-base font-bold text-[#123F70]">
+          <div className="rounded-xl border border-brand-green/30 bg-[#A9D08E]/30 p-4">
+            <div className="flex items-center justify-between text-base font-bold text-brand-navy">
               <span>Grand Total</span>
-              <span className="text-lg text-[#087A3D]">
+              <span className="text-lg text-brand-green">
                 Rs. {formatRsNumber(grandTotalMinor / 100)}
               </span>
             </div>
@@ -542,7 +542,7 @@ export function InvoiceFormModal({
           {/* Warranty Period & Payment Terms */}
           <div className="grid gap-6 sm:grid-cols-2">
             <div className="space-y-3 rounded-xl border border-slate-200 p-4">
-              <h3 className="text-sm font-semibold text-[#123F70]">
+              <h3 className="text-sm font-semibold text-brand-navy">
                 Warranty Period
               </h3>
               <SelectField
@@ -567,7 +567,7 @@ export function InvoiceFormModal({
             </div>
 
             <div className="space-y-3 rounded-xl border border-slate-200 p-4">
-              <h3 className="text-sm font-semibold text-[#123F70]">
+              <h3 className="text-sm font-semibold text-brand-navy">
                 Payment Terms (Optional)
               </h3>
               <InputField
