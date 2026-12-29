@@ -76,6 +76,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [],
   );
 
+  const updateProfileName = useCallback(async (name: string) => {
+    const data = await apiRequest<{ owner: OwnerUser }>('/api/auth/profile', {
+      method: 'PATCH',
+      body: JSON.stringify({ name }),
+    });
+    setOwner(data.owner);
+  }, []);
+
   const logout = useCallback(async () => {
     await apiRequest<{ message: string }>('/api/auth/logout', {
       method: 'POST',
@@ -92,6 +100,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         connectionError,
         login,
         registerFirstOwner,
+        updateProfileName,
         logout,
         refreshAuth,
       }}

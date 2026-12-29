@@ -13,6 +13,7 @@ export interface AuthContextValue {
   connectionError: string | null;
   login: (email: string, password: string) => Promise<void>;
   registerFirstOwner: (name: string, email: string, password: string) => Promise<void>;
+  updateProfileName: (name: string) => Promise<void>;
   logout: () => Promise<void>;
   refreshAuth: () => Promise<void>;
 }
