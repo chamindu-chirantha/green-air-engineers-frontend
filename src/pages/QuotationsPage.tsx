@@ -19,8 +19,8 @@ import { ApiError } from '../lib/api';
 import {
   createQuotation,
   deleteQuotation,
+  downloadQuotationPdf,
   formatRsFromMinorUnits,
-  getQuotationPdfUrl,
   listQuotations,
   updateQuotation,
   type QuotationPayload,
@@ -200,14 +200,24 @@ export function QuotationsPage() {
           >
             <Eye className="h-4 w-4" />
           </Link>
-          <a
-            href={getQuotationPdfUrl(row._id)}
+          <button
+            type="button"
+            onClick={() =>
+              void downloadQuotationPdf(row._id, row.quotationNumber).catch(
+                (err) =>
+                  setError(
+                    err instanceof ApiError
+                      ? err.message
+                      : 'Unable to download quotation PDF.',
+                  ),
+              )
+            }
             aria-label={`Download PDF for ${row.quotationNumber}`}
             title="Download PDF"
-            className="rounded-lg p-1.5 text-brand-green transition-colors hover:bg-brand-green/10"
+            className="rounded-lg p-1.5 text-brand-green transition-colors hover:bg-brand-green/10 cursor-pointer"
           >
             <Download className="h-4 w-4" />
-          </a>
+          </button>
           <button
             type="button"
             onClick={() => {

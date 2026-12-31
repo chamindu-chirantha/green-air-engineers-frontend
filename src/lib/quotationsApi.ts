@@ -1,4 +1,4 @@
-import { apiRequest } from './api';
+import { API_BASE_URL, apiRequest, downloadPdfFile } from './api';
 
 export type QuotationStatus =
   | 'draft'
@@ -150,8 +150,15 @@ export function deleteQuotation(id: string): Promise<{ message: string }> {
 }
 
 export function getQuotationPdfUrl(id: string, inline = false): string {
-  const API_BASE_URL =
-    import.meta.env.VITE_API_BASE_URL?.toString().trim() ||
-    'http://localhost:5000';
   return `${API_BASE_URL}/api/quotations/${id}/pdf${inline ? '?inline=true' : ''}`;
+}
+
+export function downloadQuotationPdf(
+  id: string,
+  quotationNumber: string,
+): Promise<void> {
+  return downloadPdfFile(
+    `/api/quotations/${id}/pdf`,
+    `${quotationNumber}.pdf`,
+  );
 }

@@ -1,4 +1,4 @@
-import { apiRequest } from './api';
+import { API_BASE_URL, apiRequest, downloadPdfFile } from './api';
 
 export type InvoiceStatus = 'draft' | 'issued' | 'paid' | 'void';
 
@@ -126,8 +126,12 @@ export function deleteInvoice(id: string): Promise<{ message: string }> {
 }
 
 export function getInvoicePdfUrl(id: string, inline = false): string {
-  const API_BASE_URL =
-    import.meta.env.VITE_API_BASE_URL?.toString().trim() ||
-    'http://localhost:5000';
   return `${API_BASE_URL}/api/invoices/${id}/pdf${inline ? '?inline=true' : ''}`;
+}
+
+export function downloadInvoicePdf(
+  id: string,
+  invoiceNumber: string,
+): Promise<void> {
+  return downloadPdfFile(`/api/invoices/${id}/pdf`, `${invoiceNumber}.pdf`);
 }

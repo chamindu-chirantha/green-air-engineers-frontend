@@ -10,8 +10,8 @@ import { PageHeader } from '../components/ui/PageHeader';
 import { ApiError } from '../lib/api';
 import {
   deleteQuotation,
+  downloadQuotationPdf,
   getQuotation,
-  getQuotationPdfUrl,
   updateQuotation,
   type QuotationPayload,
   type QuotationRecord,
@@ -111,14 +111,24 @@ export function QuotationDetailsPage() {
           description={quotation.subject}
           actions={
             <>
-              <a href={getQuotationPdfUrl(quotation._id)}>
-                <Button
-                  variant="primary"
-                  icon={<Download className="h-4 w-4" />}
-                >
-                  Download PDF
-                </Button>
-              </a>
+              <Button
+                variant="primary"
+                icon={<Download className="h-4 w-4" />}
+                onClick={() =>
+                  void downloadQuotationPdf(
+                    quotation._id,
+                    quotation.quotationNumber,
+                  ).catch((err) =>
+                    setError(
+                      err instanceof ApiError
+                        ? err.message
+                        : 'Unable to download quotation PDF.',
+                    ),
+                  )
+                }
+              >
+                Download PDF
+              </Button>
               <Button
                 variant="secondary"
                 icon={<Printer className="h-4 w-4" />}

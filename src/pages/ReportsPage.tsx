@@ -15,7 +15,7 @@ import { DataTable, type TableColumn } from '../components/ui/DataTable';
 import { PageHeader } from '../components/ui/PageHeader';
 import { StatCard } from '../components/ui/StatCard';
 import { ApiError } from '../lib/api';
-import { getInvoicePdfUrl, type InvoiceRecord } from '../lib/invoicesApi';
+import { downloadInvoicePdf, type InvoiceRecord } from '../lib/invoicesApi';
 import { formatRsFromMinorUnits } from '../lib/quotationsApi';
 import {
   getReportsSummary,
@@ -127,14 +127,23 @@ export function ReportsPage() {
           >
             <Eye className="h-4 w-4" />
           </Link>
-          <a
-            href={getInvoicePdfUrl(row._id)}
+          <button
+            type="button"
+            onClick={() =>
+              void downloadInvoicePdf(row._id, row.invoiceNumber).catch((err) =>
+                setError(
+                  err instanceof ApiError
+                    ? err.message
+                    : 'Unable to download invoice PDF.',
+                ),
+              )
+            }
             aria-label={`Download PDF for ${row.invoiceNumber}`}
             title="Download PDF"
-            className="rounded-lg p-1.5 text-brand-green hover:bg-brand-green/10"
+            className="rounded-lg p-1.5 text-brand-green hover:bg-brand-green/10 cursor-pointer"
           >
             <Download className="h-4 w-4" />
-          </a>
+          </button>
         </div>
       ),
     },

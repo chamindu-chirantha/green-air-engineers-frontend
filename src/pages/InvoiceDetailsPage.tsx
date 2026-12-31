@@ -10,8 +10,8 @@ import { PageHeader } from '../components/ui/PageHeader';
 import { ApiError } from '../lib/api';
 import {
   deleteInvoice,
+  downloadInvoicePdf,
   getInvoice,
-  getInvoicePdfUrl,
   updateInvoice,
   type InvoicePayload,
   type InvoiceRecord,
@@ -111,14 +111,24 @@ export function InvoiceDetailsPage() {
           description={`Customer: ${invoice.customerSnapshot.fullName} • Job No: ${invoice.jobNumber}`}
           actions={
             <>
-              <a href={getInvoicePdfUrl(invoice._id)}>
-                <Button
-                  variant="primary"
-                  icon={<Download className="h-4 w-4" />}
-                >
-                  Download PDF
-                </Button>
-              </a>
+              <Button
+                variant="primary"
+                icon={<Download className="h-4 w-4" />}
+                onClick={() =>
+                  void downloadInvoicePdf(
+                    invoice._id,
+                    invoice.invoiceNumber,
+                  ).catch((err) =>
+                    setError(
+                      err instanceof ApiError
+                        ? err.message
+                        : 'Unable to download invoice PDF.',
+                    ),
+                  )
+                }
+              >
+                Download PDF
+              </Button>
               <Button
                 variant="secondary"
                 icon={<Printer className="h-4 w-4" />}
