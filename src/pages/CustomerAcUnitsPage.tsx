@@ -150,6 +150,7 @@ export function CustomerAcUnitsPage() {
       key: 'customer',
       header: 'Customer',
       render: (row) => {
+        if (!row.customer) return '—';
         if (typeof row.customer === 'string') return row.customer;
         return (
           <Link

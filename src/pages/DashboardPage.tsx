@@ -193,33 +193,35 @@ export function DashboardPage() {
     {
       key: 'customer',
       header: 'Customer',
-      render: (row) =>
-        typeof row.customer === 'string' ? (
-          row.customer
-        ) : (
+      render: (row) => {
+        if (!row.customer) return '—';
+        if (typeof row.customer === 'string') return row.customer;
+        return (
           <Link
             to={`/customers/${row.customer._id}`}
             className="font-semibold text-brand-navy hover:text-brand-blue hover:underline"
           >
             {row.customer.fullName}
           </Link>
-        ),
+        );
+      },
     },
     {
       key: 'unit',
       header: 'AC Unit',
       hideOnMobile: true,
-      render: (row) =>
-        typeof row.customerACUnit === 'string' ? (
-          row.customerACUnit
-        ) : (
+      render: (row) => {
+        if (!row.customerACUnit) return '—';
+        if (typeof row.customerACUnit === 'string') return row.customerACUnit;
+        return (
           <Link
             to={`/ac-units/${row.customerACUnit._id}`}
             className="text-brand-blue hover:underline"
           >
             {row.customerACUnit.brand} {row.customerACUnit.modelName}
           </Link>
-        ),
+        );
+      },
     },
     {
       key: 'serviceType',
@@ -303,8 +305,9 @@ export function DashboardPage() {
             {dashboardAlerts.length > 0 ? (
               <ul className="mt-1 space-y-1 text-xs text-slate-600">
                 {dashboardAlerts.map((alert) => {
-                  const custName =
-                    typeof alert.customer === 'string'
+                  const custName = !alert.customer
+                    ? 'Deleted Customer'
+                    : typeof alert.customer === 'string'
                       ? alert.customer
                       : alert.customer.fullName;
                   const unitName =
@@ -523,9 +526,11 @@ export function DashboardPage() {
               key: 'customer',
               header: 'Customer',
               render: (row) =>
-                typeof row.customer === 'string'
-                  ? row.customer
-                  : row.customer.fullName,
+                !row.customer
+                  ? '—'
+                  : typeof row.customer === 'string'
+                    ? row.customer
+                    : row.customer.fullName,
             },
             {
               key: 'acUnit',

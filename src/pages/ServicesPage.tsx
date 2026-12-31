@@ -135,6 +135,7 @@ export function ServicesPage() {
       key: 'customer',
       header: 'Customer',
       render: (row) => {
+        if (!row.customer) return '—';
         if (typeof row.customer === 'string') return row.customer;
         return (
           <Link
@@ -150,6 +151,7 @@ export function ServicesPage() {
       key: 'acUnit',
       header: 'AC Unit',
       render: (row) => {
+        if (!row.customerACUnit) return '—';
         if (typeof row.customerACUnit === 'string') return row.customerACUnit;
         return (
           <Link

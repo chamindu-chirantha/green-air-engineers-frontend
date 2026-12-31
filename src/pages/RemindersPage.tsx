@@ -163,7 +163,9 @@ export function RemindersPage() {
       key: 'customer',
       header: 'Customer',
       render: (row) =>
-        typeof row.customer === 'string' ? (
+        !row.customer ? (
+          '—'
+        ) : typeof row.customer === 'string' ? (
           row.customer
         ) : (
           <Link
